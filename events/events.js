@@ -17,13 +17,13 @@ window.EVENTS = [
       {t:'video', src:'v1.mp4', poster:'v1.jpg', dur:23, alt:'The runway seen from the audience during the show'},
       {t:'photo', src:'p2.jpg', alt:'Eight models backstage in Royale Artelier bubus in front of a park mural'},
       {t:'video', src:'v3.mp4', poster:'v3.jpg', dur:43, alt:'Royale Artelier looks walking the runway in front of the audience'},
-      {t:'photo', src:'p3.jpg', alt:'The Royale Artelier cast backstage in print, stripe and satin bubus'},
+      {t:'photo', src:'p3.jpg', alt:'Mercy Ebube Kayode backstage with her models in print, stripe and satin bubus'},
       {t:'video', src:'v2.mp4', poster:'v2.jpg', dur:9, alt:'A model walks the runway past the audience'},
       {t:'photo', src:'p4.jpg', alt:'Model in a black and white striped kaftan with a red flower in her hair'},
       {t:'video', src:'v4.mp4', poster:'v4.jpg', dur:7, alt:'A model in a print bubu on the runway'},
-      {t:'photo', src:'p5.jpg', alt:'On the red carpet in front of the Hull and East Yorkshire Fashion Week backdrop'},
-      {t:'photo', src:'p6.jpg', alt:'Red carpet moment beside the blue and yellow balloon arch'},
-      {t:'photo', src:'p7.jpg', alt:'Backstage after the show'},
+      {t:'photo', src:'p5.jpg', alt:'Mercy Ebube Kayode on the red carpet at Hull and East Yorkshire Fashion Week'},
+      {t:'photo', src:'p6.jpg', alt:'Mercy Ebube Kayode on the red carpet beside the blue and yellow balloon arch'},
+      {t:'photo', src:'p7.jpg', alt:'Mercy Ebube Kayode backstage with the founder of House of Tuyi'},
       {t:'photo', src:'p8.jpg', alt:'The Royale Artelier title card on screen at The Grand Finale'}
     ]
   }
