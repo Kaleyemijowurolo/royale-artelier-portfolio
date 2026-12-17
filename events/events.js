@@ -10,7 +10,7 @@ window.EVENTS = [
     part: 'The Grand Finale',
     date: '2026-06-06',
     venue: 'The Federation of Sport, Hull',
-    cover: 'p2.jpg',
+    cover: 'p3.jpg',
     intro: 'Royale Artelier showed at The Grand Finale of Hull & East Yorkshire Fashion Week, sending pieces from the AFRIQ and SIKA collections down the runway, together with bubus in satin, stripe and print.',
     media: [
       {t:'photo', src:'p1.jpg', alt:'Model on the runway in the AFRIQ patchwork bubu, filmed by a camera operator'},
