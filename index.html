@@ -66,6 +66,8 @@ nav.top div a:not(.on):hover{background:var(--lilac2)}
 .strip img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--plum2)}
 .strip.r34 button{width:min(320px,66vw)}
 .strip.r34 img{aspect-ratio:3/4}
+.strip.nat button{width:auto;max-width:100%}
+.strip.nat img{width:auto;height:min(460px,75vw);max-width:none;aspect-ratio:auto}
 .light .look{border-top-color:#b8b0bf}
 .light .look p{color:var(--mute)}
 .light .look .n,.light .sechead .yr{color:var(--red)}
@@ -122,7 +124,7 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
 <body>
 <nav class="top" aria-label="Main">
   <a class="mark" href="#top">Royale Artelier</a>
-  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#collections">Archive</a><a href="/events/">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#bridal">Bridal</a><a href="#collections">Archive</a><a href="/events/">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -166,6 +168,16 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
   </div>
 </section>
 
+<section class="band light" id="bridal">
+  <div class="in">
+    <div class="sechead">
+      <h2><span class="yr">2022 collection</span>The Bridal Collection</h2>
+      <p class="lede">A celebration of femininity, individuality and the timeless beauty of the modern bride. Classical bridal elegance meets contemporary couture in sculptural silhouettes, structured corsetry, intricate lace, dramatic floral embellishment and flowing trains, so every bride can tell her own story.</p>
+    </div>
+    <div data-looks="bridal"></div>
+  </div>
+</section>
+
 <section class="band dark evband" id="events-teaser">
   <a class="in evlink" href="/events/">
     <img src="/events/hull-fashion-week/media/p3.jpg" alt="Mercy Ebube Kayode backstage with her models at Hull and East Yorkshire Fashion Week" loading="lazy" width="1080" height="810">
@@ -177,7 +189,7 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
   <div class="in">
     <div class="sechead">
       <h2>From the archive</h2>
-      <p class="lede" style="color:var(--mute)">From bridal couture to African royalty, the collections that shaped Royale Artelier.</p>
+      <p class="lede" style="color:var(--mute)">Earlier work from the Royale Artelier archive.</p>
     </div>
     <div class="arch" id="arch"></div>
   </div>
@@ -238,20 +250,23 @@ const COLS={
   {name:'Mustard and wine',d:'Floor-length bubu in a mustard pictorial print, edged in wine at the neckline and sleeves.',p:[['5483','Model in a floor-length mustard print bubu with wine trim'],['5486','Side view of the mustard and wine bubu'],['5487','Back view of the mustard and wine bubu']]},
   {name:'Brown diamond',d:'Floor-length bubu in a brown, orange and cream diamond print.',p:[['5491','Model in a floor-length brown diamond print bubu'],['5494','Side view of the brown diamond bubu']]},
   {name:'Blue block',d:'Floor-length bubu in blocks of sky blue, orange and black strip print.',p:[['5496','Model with arms open in a blue, orange and black block print bubu'],['5499','Back view of the blue block bubu'],['5501','Close view of the blue block bubu neckline']]},
-  {name:'Amber and saffron',d:'Two floor-length bubus: one in an orange and red geometric print, one in an orange and green strip print.',p:[['5503','Model in an orange and red geometric print bubu'],['5507','Model in an orange and green strip print bubu']]}]}
+  {name:'Amber and saffron',d:'Two floor-length bubus: one in an orange and red geometric print, one in an orange and green strip print.',p:[['5503','Model in an orange and red geometric print bubu'],['5507','Model in an orange and green strip print bubu']]}]},
+ bridal:{name:'The Bridal Collection',r:'nat',pre:'bridal',looks:[
+  {name:'Lace illusion column',d:'Ivory column gown with a sheer illusion neckline and sleeves, 3D lace appliqué across the shoulders and a softly gathered bodice.',p:[['1','Bride in an ivory column gown with lace appliqué shoulders and sheer sleeves, holding white peonies',934,1080]]},
+  {name:'Corseted lace ball gown',d:'Boned corset bodice under high-neck lace sleeves, over a full satin skirt that sweeps into a long train.',p:[['2','Bride in a corseted ball gown with high-neck lace sleeves and a long satin train',922,1080]]},
+  {name:'The bridal line-up',d:'Six brides, six personalities: a lace mermaid gown with a train of sculpted fabric roses, an off-shoulder lace gown with an overskirt, the corseted ball gown, a one-shoulder draped midi, a sweetheart gown with a cascading ruffled skirt, and a lace bodice with a pearl-embellished cathedral veil.',p:[['3','Six brides in Royale Artelier bridal gowns, one seated on an ivory sofa',1080,886]]}]}
 };
 const ARCH=[
-  {y:'2023',name:'The Regalia Collection',d:'Inspired by the grandeur of African royalty, traditional textile artistry and the commanding presence of feminine elegance. Heritage meets contemporary couture in bold, architectural silhouettes.'},
-  {y:'2022',name:'The Bridal Collection',d:'Romance, sophistication and bold self-expression for the modern bride: sculptural silhouettes, structured corsetry, intricate lace, dramatic floral embellishment and flowing trains, so every bride can tell her own story.'}
+  {y:'2023',name:'The Regalia Collection',d:'Inspired by the grandeur of African royalty, traditional textile artistry and the commanding presence of feminine elegance. Heritage meets contemporary couture in bold, architectural silhouettes.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALL=[];
 for(const c of Object.values(COLS))for(const l of c.looks)for(const [id,alt] of l.p)ALL.push({src:`images/${c.pre}-${id}.jpg`,alt,cap:`${l.name}, ${c.name}`});
 const idx=src=>ALL.findIndex(x=>x.src===src);
-const btn=(src,alt,lazy,h)=>`<button type="button" data-src="${src}" aria-label="View larger: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} width="1200" height="${h||1800}"></button>`;
+const btn=(src,alt,lazy,h,w)=>`<button type="button" data-src="${src}" aria-label="View larger: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} width="${w||1200}" height="${h||1800}"></button>`;
 const nc=COLS.nc.looks;
 document.getElementById('trip').innerHTML=[['9769',0],['9751',1],['9795',5]].map(([id,li])=>btn(`images/look-${id}.jpg`,nc[li].p.find(x=>x[0]===id)[1],false)).join('');
-for(const [k,c] of Object.entries(COLS))document.querySelector(`[data-looks="${k}"]`).innerHTML=c.looks.map((l,i)=>`<div class="look"><div><div class="n">Look ${i+1}</div><h3>${esc(l.name)}</h3><p>${esc(l.d)}</p></div><div class="strip ${c.r}">${l.p.map(([id,alt])=>btn(`images/${c.pre}-${id}.jpg`,alt,true,c.r?1600:1800)).join('')}</div></div>`).join('');
+for(const [k,c] of Object.entries(COLS))document.querySelector(`[data-looks="${k}"]`).innerHTML=c.looks.map((l,i)=>`<div class="look"><div><div class="n">Look ${i+1}</div><h3>${esc(l.name)}</h3><p>${esc(l.d)}</p></div><div class="strip ${c.r}">${l.p.map(([id,alt,w,h])=>btn(`images/${c.pre}-${id}.jpg`,alt,true,h||(c.r?1600:1800),w)).join('')}</div></div>`).join('');
 document.getElementById('arch').innerHTML=ARCH.map(a=>`<article><div class="y">${a.y}</div><h3>${esc(a.name)}</h3><p>${esc(a.d)}</p></article>`).join('');
 
 const navEl=document.querySelector('nav.top');
