@@ -72,6 +72,16 @@ nav.top div a:not(.on):hover{background:var(--lilac2)}
 .light .lede{color:var(--mute)}
 .light .strip img{background:var(--lilac2)}
 .sika{background:#22191a}
+.evband{background:#120c11;padding-block:clamp(32px,4vw,56px)}
+.evlink{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center;text-decoration:none;color:var(--paper)}
+.evlink img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.evtxt{display:flex;flex-direction:column;gap:12px}
+.evtxt .yr{color:var(--rose);font-size:15px}
+.evh{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.02em}
+.evp{color:#cfc6d0}
+.evgo{align-self:flex-start;border:1px solid #6b5a69;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+.evlink:hover .evgo{border-color:var(--rose)}
+@media(max-width:760px){.evlink{grid-template-columns:minmax(0,1fr)}}
 button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
 .arch article{padding:30px 0;border-top:1px solid #b8b0bf}
@@ -112,7 +122,7 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
 <body>
 <nav class="top" aria-label="Main">
   <a class="mark" href="#top">Royale Artelier</a>
-  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#collections">Archive</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#collections">Archive</a><a href="/events/">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -154,6 +164,13 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
     </div>
     <div data-looks="sika"></div>
   </div>
+</section>
+
+<section class="band dark evband" id="events-teaser">
+  <a class="in evlink" href="/events/">
+    <img src="/events/hull-fashion-week/media/p2.jpg" alt="Royale Artelier models backstage at Hull and East Yorkshire Fashion Week" loading="lazy" width="1080" height="810">
+    <span class="evtxt"><span class="yr">Events · The Grand Finale, 6 June 2026</span><span class="evh">Hull &amp; East Yorkshire Fashion Week</span><span class="evp">Runway, backstage and red carpet: photos and videos from the show.</span><span class="evgo">See the event</span></span>
+  </a>
 </section>
 
 <section class="band" id="collections">
@@ -239,7 +256,7 @@ document.getElementById('arch').innerHTML=ARCH.map(a=>`<article><div class="y">$
 
 const navEl=document.querySelector('nav.top');
 const onScroll=()=>navEl.classList.toggle('sc',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
-const links=[...navEl.querySelectorAll('div a')];
+const links=[...navEl.querySelectorAll('div a[href^="#"]')];
 const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const r=a.parentElement;if(a.offsetLeft<r.scrollLeft||a.offsetLeft+a.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=a.offsetLeft-16}})}},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)secObs.observe(t)});
 const dlg=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
