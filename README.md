@@ -1,18 +1,43 @@
 # Royale Artelier
 
 Portfolio website for Royale Artelier, the fashion label of Mercy Ebube Kayode.
+Live at https://portfolio.royaleartelier.com
 
-A static site with no build step: `index.html` plus photos in `images/`. Netlify publishes the repository root on every push to `main`.
+Built with [Next.js](https://nextjs.org) as a static export: `npm run build` writes plain HTML to `out/`,
+and Netlify publishes that folder on every push to `main` (see `netlify.toml`).
 
-## Updating the site
+## Working on it
 
-- **Text:** edit `index.html`. Collection and look text lives in the `COLS` list near the bottom.
-- **Photos:** add JPEGs to `images/` (about 1200 px wide, under 300 KB), then reference them in `COLS` as `[ 'id', 'description' ]`. File names follow `<collection>-<number>.jpg`.
-- Push to `main` and Netlify redeploys automatically.
+```sh
+npm install
+npm run dev      # http://localhost:3000, updates as you edit
+npm run build    # the production site in out/
+```
 
-## Events
+## Where things live
 
-- `/events/` lists every event; each event has its own page at `/events/<slug>/`.
-- Event details and the list of photos and videos live in `events/events.js` (newest event first).
-- **To add an event:** create `events/<slug>/media/` with the photos (JPEG, about 1400 px) and videos (MP4, H.264), plus a poster JPEG for each video. Copy `events/hull-fashion-week/index.html` to `events/<slug>/index.html` and change `data-event`, the `<title>` and the meta tags. Then add an entry to `events/events.js`.
-- Videos play better on the web with `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
+| To change | Edit |
+| --- | --- |
+| Collections, looks, photo descriptions | `data/collections.js` |
+| Events and their photos and videos | `data/events.js` |
+| Email, phone, Instagram, skills | `lib/site.js` |
+| Home page text (intro, about) | `app/page.jsx` |
+| Colours, type, layout | `app/globals.css` |
+| The top menu | `components/Nav.jsx` (built from the collections automatically) |
+
+Photos and videos go in `public/`: collection photos in `public/images/` (JPEG, about 1200 px wide,
+under 300 KB), event media in `public/events/<slug>/media/`.
+
+### Add a look or a collection
+
+Add the photos to `public/images/`, then add the look (or a whole collection block) in
+`data/collections.js`. The section, its menu link and the photo viewer update by themselves.
+
+### Add an event
+
+1. Put the photos and videos in `public/events/<slug>/media/`. For each video, add a poster JPEG.
+   Videos start faster on the web after `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
+2. Add an entry at the top of `data/events.js`.
+
+That's all: the event's page at `/events/<slug>/`, its card on `/events/` and its link-preview tags
+are built from the entry.
