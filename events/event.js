@@ -1,6 +1,6 @@
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate=d=>{const [y,m,day]=d.split('-').map(Number);return new Date(y,m-1,day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const fmtDate=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d))return d;const [y,m,day]=d.split('-').map(Number);return new Date(y,m-1,day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const counts=e=>{const p=e.media.filter(m=>m.t==='photo').length,v=e.media.length-p;return [p&&plural(p,'photo'),v&&plural(v,'video')].filter(Boolean).join(' · ')};
@@ -23,7 +23,7 @@ if(ev){
   document.getElementById('ename').textContent=ev.name;
   document.getElementById('epart').textContent=ev.part;
   document.getElementById('eintro').textContent=ev.intro;
-  document.getElementById('emeta').innerHTML=`<div><b>${esc(fmtDate(ev.date))}</b>Date</div><div><b>${esc(ev.venue)}</b>Venue</div><div><b>${esc(counts(ev))}</b>From the night</div>`;
+  document.getElementById('emeta').innerHTML=`<div><b>${esc(fmtDate(ev.date))}</b>Date</div><div><b>${esc(ev.venue)}</b>Venue</div><div><b>${esc(counts(ev))}</b>Photos and videos</div>`;
   const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const grid=document.getElementById('grid');
   grid.innerHTML=ev.media.map((m,i)=>`<button type="button" class="tile" data-i="${i}" data-t="${m.t}" aria-label="${m.t==='video'?'Play video':'View photo'}: ${esc(m.alt)}">

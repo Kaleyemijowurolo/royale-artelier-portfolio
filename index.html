@@ -85,11 +85,6 @@ nav.top div a:not(.on):hover{background:var(--lilac2)}
 .evlink:hover .evgo{border-color:var(--rose)}
 @media(max-width:760px){.evlink{grid-template-columns:minmax(0,1fr)}}
 button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
-.arch article{padding:30px 0;border-top:1px solid #b8b0bf}
-.arch .y{font-family:"Bodoni Moda",serif;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--red)}
-.arch h3{font-size:30px;margin:10px 0 10px}
-.arch p{margin:0;color:var(--mute);max-width:56ch}
 .about{background:var(--paper)}
 .ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start}
 .ab figure{margin:0}
@@ -115,7 +110,7 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
 .lb img{justify-self:center;align-self:center;max-height:100%;max-width:100%;object-fit:contain}
 .lbnav{display:flex;justify-content:center;gap:12px;padding-top:12px}
 .lb button{font:500 15px Jost,sans-serif;min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:1px solid #6b5a69;background:transparent;color:var(--paper);cursor:pointer}
-@media(max-width:860px){.sechead,.ab,.contact{grid-template-columns:minmax(0,1fr)}.look{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:minmax(0,1fr)}.ab figure{max-width:520px}}
+@media(max-width:860px){.sechead,.ab,.contact{grid-template-columns:minmax(0,1fr)}.look{grid-template-columns:minmax(0,1fr)}.ab figure{max-width:520px}}
 @media(max-width:700px){nav.top{flex-direction:column;align-items:stretch;gap:2px;padding:8px 16px 6px}nav.top .mark{font-size:18px}nav.top div{margin:0 -8px}nav.top div a{padding:8px 10px;font-size:14px}html{scroll-padding-top:96px}}
 @media(max-width:600px){.trip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trip button:first-child{grid-column:1/-1}.trip button:first-child img{aspect-ratio:4/5;object-position:50% 30%}.motto{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -124,7 +119,7 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
 <body>
 <nav class="top" aria-label="Main">
   <a class="mark" href="#top">Royale Artelier</a>
-  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#bridal">Bridal</a><a href="#collections">Archive</a><a href="/events/">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div><a href="#new-chapter">A New Chapter</a><a href="#afriq">AFRIQ</a><a href="#sika">Sika</a><a href="#bridal">Bridal</a><a href="#regalia">Regalia</a><a href="/events/">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -178,21 +173,21 @@ dialog::backdrop{background:rgb(16 10 15/.9)}
   </div>
 </section>
 
+<section class="band dark sika" id="regalia">
+  <div class="in">
+    <div class="sechead">
+      <h2><span class="yr">2023 collection</span>The Regalia Collection</h2>
+      <p class="lede">Inspired by the grandeur of African royalty, traditional textile artistry and the commanding presence of feminine elegance. Heritage meets contemporary couture in bold, architectural silhouettes.</p>
+    </div>
+    <div data-looks="regalia"></div>
+  </div>
+</section>
+
 <section class="band dark evband" id="events-teaser">
   <a class="in evlink" href="/events/">
     <img src="/events/hull-fashion-week/media/p3.jpg" alt="Mercy Ebube Kayode backstage with her models at Hull and East Yorkshire Fashion Week" loading="lazy" width="1080" height="810">
-    <span class="evtxt"><span class="yr">Events · The Grand Finale, 6 June 2026</span><span class="evh">Hull &amp; East Yorkshire Fashion Week</span><span class="evp">Runway, backstage and red carpet: photos and videos from the show.</span><span class="evgo">See the event</span></span>
+    <span class="evtxt"><span class="yr">Events</span><span class="evh">On the runway and in the community</span><span class="evp">Hull &amp; East Yorkshire Fashion Week and HANA: Humber All Nation Alliance 2026. Photos and videos from each event.</span><span class="evgo">See the events</span></span>
   </a>
-</section>
-
-<section class="band" id="collections">
-  <div class="in">
-    <div class="sechead">
-      <h2>From the archive</h2>
-      <p class="lede" style="color:var(--mute)">Earlier work from the Royale Artelier archive.</p>
-    </div>
-    <div class="arch" id="arch"></div>
-  </div>
 </section>
 
 <section class="band about" id="about">
@@ -254,11 +249,12 @@ const COLS={
  bridal:{name:'The Bridal Collection',r:'nat',pre:'bridal',looks:[
   {name:'Lace illusion column',d:'Ivory column gown with a sheer illusion neckline and sleeves, 3D lace appliqué across the shoulders and a softly gathered bodice.',p:[['1','Bride in an ivory column gown with lace appliqué shoulders and sheer sleeves, holding white peonies',934,1080]]},
   {name:'Corseted lace ball gown',d:'Boned corset bodice under high-neck lace sleeves, over a full satin skirt that sweeps into a long train.',p:[['2','Bride in a corseted ball gown with high-neck lace sleeves and a long satin train',922,1080]]},
-  {name:'The bridal line-up',d:'Six brides, six personalities: a lace mermaid gown with a train of sculpted fabric roses, an off-shoulder lace gown with an overskirt, the corseted ball gown, a one-shoulder draped midi, a sweetheart gown with a cascading ruffled skirt, and a lace bodice with a pearl-embellished cathedral veil.',p:[['3','Six brides in Royale Artelier bridal gowns, one seated on an ivory sofa',1080,886]]}]}
+  {name:'The bridal line-up',d:'Six brides, six personalities: a lace mermaid gown with a train of sculpted fabric roses, an off-shoulder lace gown with an overskirt, the corseted ball gown, a one-shoulder draped midi, a sweetheart gown with a cascading ruffled skirt, and a lace bodice with a pearl-embellished cathedral veil.',p:[['3','Six brides in Royale Artelier bridal gowns, one seated on an ivory sofa',1080,886]]}]},
+ regalia:{name:'The Regalia Collection',r:'nat',pre:'regalia',looks:[
+  {name:'Royal purple',d:'Halter corset gown in a purple woven stripe with diamond motifs: a sweetheart bodice with curved seaming, a deep fringed peplum at the hip and a pointed handkerchief overskirt over a slim column.',p:[['1','Purple woven corset gown with a fringed peplum and pointed overskirt on a dress form',809,1080]]},
+  {name:'Midnight geometric',d:'The same architectural silhouette in a black woven stripe with blue, gold and white geometric motifs, finished with a black fringe.',p:[['2','Black, blue and gold geometric corset gown with a black fringed peplum on a dress form',810,1080]]},
+  {name:'Crimson',d:'The silhouette in a crimson woven stripe with gold and cream detail, piped corset seams and a red fringe.',p:[['3','Crimson woven corset gown with piped seams and a red fringed peplum on a dress form',732,1080]]}]}
 };
-const ARCH=[
-  {y:'2023',name:'The Regalia Collection',d:'Inspired by the grandeur of African royalty, traditional textile artistry and the commanding presence of feminine elegance. Heritage meets contemporary couture in bold, architectural silhouettes.'}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALL=[];
 for(const c of Object.values(COLS))for(const l of c.looks)for(const [id,alt] of l.p)ALL.push({src:`images/${c.pre}-${id}.jpg`,alt,cap:`${l.name}, ${c.name}`});
@@ -267,7 +263,6 @@ const btn=(src,alt,lazy,h,w)=>`<button type="button" data-src="${src}" aria-labe
 const nc=COLS.nc.looks;
 document.getElementById('trip').innerHTML=[['9769',0],['9751',1],['9795',5]].map(([id,li])=>btn(`images/look-${id}.jpg`,nc[li].p.find(x=>x[0]===id)[1],false)).join('');
 for(const [k,c] of Object.entries(COLS))document.querySelector(`[data-looks="${k}"]`).innerHTML=c.looks.map((l,i)=>`<div class="look"><div><div class="n">Look ${i+1}</div><h3>${esc(l.name)}</h3><p>${esc(l.d)}</p></div><div class="strip ${c.r}">${l.p.map(([id,alt,w,h])=>btn(`images/${c.pre}-${id}.jpg`,alt,true,h||(c.r?1600:1800),w)).join('')}</div></div>`).join('');
-document.getElementById('arch').innerHTML=ARCH.map(a=>`<article><div class="y">${a.y}</div><h3>${esc(a.name)}</h3><p>${esc(a.d)}</p></article>`).join('');
 
 const navEl=document.querySelector('nav.top');
 const onScroll=()=>navEl.classList.toggle('sc',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
